@@ -1,0 +1,22 @@
+{
+  "name": "Tivrin MCP + Public Jobs API Digest",
+  "platform": "pipedream",
+  "version": "1.0.0",
+  "trigger": {
+    "type": "schedule",
+    "cron": "0 9 * * 1-5",
+    "timezone": "UTC"
+  },
+  "steps": [
+    {
+      "id": "fetch_and_notify",
+      "runtime": "nodejs20.x",
+      "component": "./tivrin-mcp-job-alerts.mjs",
+      "endpoints": [
+        "https://tivrin.com/mcp/public",
+        "https://tivrin.com/api/widget/jobs"
+      ]
+    }
+  ],
+  "docs": "https://tivrin.com/connector"
+}

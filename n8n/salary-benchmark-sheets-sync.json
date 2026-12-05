@@ -1,0 +1,135 @@
+{
+  "name": "Tivrin Weekly Stated-Salary Benchmarks -> Google Sheets",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-schedule-4",
+      "name": "Weekly Monday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-http-4",
+      "name": "GET Tivrin Salary Benchmarks API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://tivrin.com/api/public/salary-benchmarks"
+      }
+    },
+    {
+      "id": "node-code-4",
+      "name": "Flatten Experience Bands",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst ts = data.updatedAt || new Date().toISOString();\nreturn (data.byExperience || []).map((row) => ({ json: { updated_at: ts, band: row.band, currency: row.figure.currency, p25: row.figure.p25, median: row.figure.median, p75: row.figure.p75, sample_posts: row.figure.posts } }));"
+      }
+    },
+    {
+      "id": "node-sheets-4",
+      "name": "Append to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        940,
+        300
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "SalaryBenchmarks"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Weekly Monday Trigger": {
+      "main": [
+        [
+          {
+            "node": "GET Tivrin Salary Benchmarks API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET Tivrin Salary Benchmarks API": {
+      "main": [
+        [
+          {
+            "node": "Flatten Experience Bands",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten Experience Bands": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows"
+  },
+  "tags": [
+    {
+      "name": "tivrin"
+    },
+    {
+      "name": "salaries"
+    },
+    {
+      "name": "openapi"
+    },
+    {
+      "name": "google-sheets"
+    }
+  ]
+}

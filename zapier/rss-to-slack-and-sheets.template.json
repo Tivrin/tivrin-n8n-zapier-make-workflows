@@ -1,0 +1,65 @@
+{
+  "name": "Tivrin Public RSS & OpenAPI Jobs -> Slack + Google Sheets",
+  "platform": "zapier",
+  "version": "1.0.0",
+  "auth_required": false,
+  "rss_feeds": {
+    "remote": "https://tivrin.com/feeds/rss/remote",
+    "tech": "https://tivrin.com/feeds/rss/tech",
+    "ai_ml": "https://tivrin.com/feeds/rss/ai-ml",
+    "finance": "https://tivrin.com/feeds/rss/finance",
+    "freshers": "https://tivrin.com/feeds/rss/freshers",
+    "internships": "https://tivrin.com/feeds/rss/internships",
+    "gulf": "https://tivrin.com/feeds/rss/gulf",
+    "global": "https://tivrin.com/feeds/rss/global"
+  },
+  "openapi_spec": "https://tivrin.com/openapi.json",
+  "steps": [
+    {
+      "step": 1,
+      "app": "RSS by Zapier",
+      "event": "New Item in Feed",
+      "config": {
+        "feed_url": "https://tivrin.com/feeds/rss/remote",
+        "dedupe_by": "Different Guid/URL"
+      }
+    },
+    {
+      "step": 2,
+      "app": "Filter by Zapier",
+      "event": "Only continue if...",
+      "config": {
+        "field": "title",
+        "condition": "Text (Contains)",
+        "example_values": [
+          "Engineer",
+          "AI",
+          "Finance",
+          "Product"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "app": "Slack",
+      "event": "Send Channel Message",
+      "config": {
+        "channel": "#job-alerts",
+        "message_template": "{{title}} \u2014 {{link}}"
+      }
+    },
+    {
+      "step": 4,
+      "app": "Google Sheets",
+      "event": "Create Spreadsheet Row",
+      "config": {
+        "columns": [
+          "pubDate",
+          "title",
+          "link",
+          "status"
+        ]
+      }
+    }
+  ]
+}

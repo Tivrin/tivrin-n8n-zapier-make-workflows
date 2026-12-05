@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tivrin n8n Workflow Template Schema",
+  "type": "object",
+  "required": [
+    "name",
+    "nodes",
+    "connections",
+    "active",
+    "settings"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "active": {
+      "type": "boolean"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "typeVersion",
+          "position",
+          "parameters"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "typeVersion": {
+            "type": "number"
+          },
+          "position": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "parameters": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "object"
+    },
+    "settings": {
+      "type": "object"
+    }
+  }
+}

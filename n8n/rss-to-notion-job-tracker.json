@@ -1,0 +1,145 @@
+{
+  "name": "Tivrin Tech Jobs RSS -> Notion Application Tracker",
+  "active": false,
+  "nodes": [
+    {
+      "id": "node-schedule-3",
+      "name": "Every 6 Hours Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-rss-3",
+      "name": "Read Tivrin Tech RSS",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "url": "https://tivrin.com/feeds/rss/tech"
+      }
+    },
+    {
+      "id": "node-dedupe-3",
+      "name": "Deduplicate by Job URL",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ],
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.link }}"
+      }
+    },
+    {
+      "id": "node-notion-3",
+      "name": "Create Notion Tracker Row",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        300
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "REPLACE_WITH_YOUR_NOTION_DATABASE_ID"
+        },
+        "title": "={{ $json.title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Apply URL|url",
+              "urlValue": "={{ $json.link }}"
+            },
+            {
+              "key": "Status|select",
+              "selectValue": "To Review"
+            },
+            {
+              "key": "Source|select",
+              "selectValue": "Tivrin Direct RSS"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 6 Hours Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Tivrin Tech RSS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tivrin Tech RSS": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate by Job URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate by Job URL": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Tracker Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows"
+  },
+  "tags": [
+    {
+      "name": "tivrin"
+    },
+    {
+      "name": "notion"
+    },
+    {
+      "name": "rss"
+    },
+    {
+      "name": "job-tracker"
+    }
+  ]
+}

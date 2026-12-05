@@ -1,0 +1,52 @@
+{
+  "name": "Tivrin UAE & GCC Live Jobs RSS -> Telegram Channel",
+  "flow": [
+    {
+      "id": 1,
+      "module": "rss:ActionReadFeed",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "url": "https://tivrin.com/feeds/rss/gulf",
+        "maxItems": 10
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "telegram:SendMessage",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "chatId": "{{env.TELEGRAM_CHAT_ID}}",
+        "text": "New GCC Direct-Employer Role:\\n{{1.title}}\\n{{1.url}}",
+        "parseMode": "HTML"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "source": "https://tivrin.com/widgets"
+  }
+}

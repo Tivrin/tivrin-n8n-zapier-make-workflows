@@ -1,0 +1,47 @@
+{
+  "name": "Tivrin AI & ML Jobs RSS -> Discord Alerts",
+  "description": "Polls Tivrin's zero-auth AI/ML RSS feed and posts fresh direct-employer openings to Discord.",
+  "tags": [
+    "tivrin",
+    "ai-ml",
+    "jobs",
+    "rss",
+    "discord"
+  ],
+  "pieces": [
+    "@activepieces/piece-rss",
+    "@activepieces/piece-discord"
+  ],
+  "template": {
+    "displayName": "Tivrin AI & ML Jobs RSS -> Discord Alerts",
+    "trigger": {
+      "name": "trigger",
+      "valid": true,
+      "displayName": "New Item in Tivrin AI/ML Feed",
+      "type": "PIECE_TRIGGER",
+      "settings": {
+        "pieceName": "@activepieces/piece-rss",
+        "pieceVersion": "~0.5.0",
+        "triggerName": "new-item",
+        "input": {
+          "rss_feed_url": "https://tivrin.com/feeds/rss/ai-ml"
+        }
+      },
+      "nextAction": {
+        "name": "step_1",
+        "valid": true,
+        "displayName": "Send Discord Webhook Message",
+        "type": "PIECE",
+        "settings": {
+          "pieceName": "@activepieces/piece-discord",
+          "pieceVersion": "~0.4.0",
+          "actionName": "send_message_webhook",
+          "input": {
+            "webhook_url": "{{connections.discord_webhook}}",
+            "content": "**{{trigger.title}}**\\nApply directly: {{trigger.link}}"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Tivrin OpenAPI Stated-Salary Monitor -> Slack",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://tivrin.com/api/public/salary-benchmarks",
+        "method": "get",
+        "parseResponse": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "slack:CreateMessage",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "channel": "#compensation-intel",
+        "text": "Tivrin Stated-Pay Median ({{1.data.overall.currency}}): {{1.data.overall.median}} across {{1.data.overall.posts}} live postings \u2014 https://tivrin.com/salaries"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "source": "https://tivrin.com/openapi.json"
+  }
+}
