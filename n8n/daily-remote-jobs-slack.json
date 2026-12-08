@@ -45,7 +45,7 @@
         300
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().slice(0, 10);\nconst lines = items.map((item, i) => `${i + 1}. <${item.json.link}|${item.json.title}>`);\nreturn [{ json: { text: `*Daily Remote Worldwide Roles (Tivrin)*\\n${lines.join('\\n')}\\n\\nBrowse all 600,000+ direct-employer roles: https://tivrin.com/remote` } }];"
+        "jsCode": "const items = $input.all().slice(0, 10);\nconst lines = items.map((item, i) => `${i + 1}. <${item.json.link}|${item.json.title}>`);\nreturn [{ json: { text: `*Daily Remote Worldwide Roles (Tivrin)*\\n${lines.join('\\n')}\\n\\nBrowse all 465,000+ open roles: https://tivrin.com/remote` } }];"
       }
     },
     {

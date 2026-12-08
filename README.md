@@ -3,9 +3,9 @@
 [![Validate Workflow Templates](https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows/actions/workflows/validate.yml/badge.svg)](https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Production-ready, importable JSON workflow templates for **n8n**, **Make.com**, **Activepieces**, **Pipedream**, and **Zapier** consuming [Tivrin](https://tivrin.com)'s zero-auth public endpoints (`600,000+` open roles across `33,000+` direct employer career portals):
+Production-ready, importable JSON workflow templates for **n8n**, **Make.com**, **Activepieces**, **Pipedream**, and **Zapier** consuming [Tivrin](https://tivrin.com)'s zero-auth public endpoints (`465,000+` open roles across `34,000+` employers in `21+` global markets):
 
-- **Zero-Auth Public Streamable HTTP MCP Server:** `https://tivrin.com/mcp/public` (Official MCP Registry: `io.github.Tivrin/tivrin-mcp-server`)
+- **Zero-Auth Public Streamable HTTP MCP Server:** [`https://tivrin.com/mcp/public`](https://tivrin.com/mcp/public) (Official MCP Registry: `io.github.Tivrin/tivrin-mcp-server`)
 - **Zero-Auth Public OpenAPI 3.1 Spec:** `https://tivrin.com/openapi.json`
 - **8 Public Topic RSS Feeds:** `https://tivrin.com/feeds/rss/{remote,tech,ai-ml,finance,freshers,internships,gulf,global}`
 - **Live SVG Hiring Badge API:** `https://tivrin.com/api/badge/hiring/<slug>`
@@ -71,6 +71,7 @@ https://tivrin.com/feeds/rss/global
 - [Tivrin/tivrin-job-alerts-bot](https://github.com/Tivrin/tivrin-job-alerts-bot) — Self-hostable Docker Discord/Slack/Telegram job alerts bot
 - [Tivrin/tivrin-embed-widgets](https://github.com/Tivrin/tivrin-embed-widgets) — Drop-in React, Next.js, Vue, Svelte, Webflow & Notion live job boards
 - [Tivrin/global-cost-of-living-and-tech-pay-2026](https://github.com/Tivrin/global-cost-of-living-and-tech-pay-2026) — 16-hub open compensation & savings dataset
+- [1-Click Autofill Extension](https://tivrin.com/extension) · [Download Desktop & Mobile Apps](https://tivrin.com/download) · [2026 Hiring Pulse Report](https://tivrin.com/reports/hiring-pulse-2026)
 
 ## License
 
