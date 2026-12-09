@@ -3,7 +3,7 @@
 [![Validate Workflow Templates](https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows/actions/workflows/validate.yml/badge.svg)](https://github.com/Tivrin/tivrin-n8n-zapier-make-workflows/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Production-ready, importable JSON workflow templates for **n8n**, **Make.com**, **Activepieces**, **Pipedream**, and **Zapier** consuming [Tivrin](https://tivrin.com)'s zero-auth public endpoints (`465,000+` open roles across `34,000+` employers in `21+` global markets):
+Production-ready, importable JSON workflow templates for **n8n**, **Make.com**, **Activepieces**, **Pipedream**, and **Zapier** consuming [Tivrin](https://tivrin.com)'s zero-auth public endpoints (`500,000+` open roles across `34,000+` employers in `21+` global markets):
 
 - **Zero-Auth Public Streamable HTTP MCP Server:** [`https://tivrin.com/mcp/public`](https://tivrin.com/mcp/public) (Official MCP Registry: `io.github.Tivrin/tivrin-mcp-server`)
 - **Zero-Auth Public OpenAPI 3.1 Spec:** `https://tivrin.com/openapi.json`
@@ -72,6 +72,16 @@ https://tivrin.com/feeds/rss/global
 - [Tivrin/tivrin-embed-widgets](https://github.com/Tivrin/tivrin-embed-widgets) — Drop-in React, Next.js, Vue, Svelte, Webflow & Notion live job boards
 - [Tivrin/global-cost-of-living-and-tech-pay-2026](https://github.com/Tivrin/global-cost-of-living-and-tech-pay-2026) — 16-hub open compensation & savings dataset
 - [1-Click Autofill Extension](https://tivrin.com/extension) · [Download Desktop & Mobile Apps](https://tivrin.com/download) · [2026 Hiring Pulse Report](https://tivrin.com/reports/hiring-pulse-2026)
+
+
+## Tivrin Live Tools & Feeds (`500,000+` Verified Roles · `28` Markets)
+
+- **100%-Remote Global Jobs XML Feed (`10,700+` roles):** [`https://tivrin.com/feeds/generic-remote.xml`](https://tivrin.com/feeds/generic-remote.xml)
+- **Global Visa Sponsor & Eligibility Checker:** [tivrin.com/tools/visa-checker](https://tivrin.com/tools/visa-checker)
+- **ATS Resume vs JD Match:** [tivrin.com/tools/jd-match](https://tivrin.com/tools/jd-match)
+- **Global Offer Compare:** [tivrin.com/tools/offer-compare](https://tivrin.com/tools/offer-compare)
+- **ATS Resume Score:** [tivrin.com/tools/resume-score](https://tivrin.com/tools/resume-score)
+- **MCP Server (`tivrin-mcp-server 1.3.1`, 9 Tools):** [Connector Docs](https://tivrin.com/connector) (`npx -y github:Tivrin/tivrin-mcp-server` or `https://tivrin.com/mcp/public`)
 
 ## License
 

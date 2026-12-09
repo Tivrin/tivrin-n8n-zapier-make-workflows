@@ -68,7 +68,7 @@ export default defineComponent({
     const content = [
       `Tivrin Live Digest — ${this.query} (${this.country})`,
       ...lines,
-      "Explore all 465,000+ open roles across 34,000+ employers: https://tivrin.com/jobs",
+      "Explore all 500,000+ verified direct-employer roles across 34,000+ employers: https://tivrin.com/jobs",
     ].join("\n");
 
     if (this.webhookUrl) {
